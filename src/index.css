@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Design tokens — see src/design-system.md.
+   Editorial / Swiss-grid palette for M24Media: paper white, ink black, flat
+   electric violet. No gradients anywhere. Tailwind v4 turns each token into a
+   utility (--color-primary -> bg-primary / text-primary, --font-display -> font-display). */
+@theme {
+  /* core palette */
+  --color-paper: #ffffff;
+  --color-surface: #f5f4f7;
+  --color-ink: #0b0a0f;
+  --color-graphite: #6b6775;
+  --color-primary: #6a2bf0;
+  --color-primary-deep: #4a17b8;
+  --color-lilac: #efe9fe;
+  --color-line: #dddae4;
+
+  /* semantic aliases so bg-bg / text-text / text-text-muted / bg-accent also work */
+  --color-bg: #ffffff;
+  --color-text: #0b0a0f;
+  --color-text-muted: #6b6775;
+  --color-accent: #6a2bf0;
+  --color-secondary: #4a17b8;
+
+  /* typography */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* alias: any font-serif heading stays on-brand instead of falling back to a serif */
+  --font-serif: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* motion */
+  --animate-ticker: ticker 32s linear infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+}
+
+@keyframes ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-[17px] leading-relaxed text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Unbounded carries every heading: no serif, no italic in this identity */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-[-0.02em];
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply leading-[0.95];
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /* form controls inherit the body face instead of the UA default */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-graphite);
+    opacity: 1;
+  }
+
+  select {
+    appearance: none;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* sticky header offset for in-page anchors */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer utilities {
+  /* oversized outlined numerals / wordmarks bleeding off an edge */
+  .outline-ink {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-ink);
+    paint-order: stroke fill;
+  }
+
+  .outline-paper {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 55%, transparent);
+    paint-order: stroke fill;
+  }
+
+  /* reusable hairline 12-column grid backdrop */
+  .hairline-grid {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-line) 0,
+      var(--color-line) 1px,
+      transparent 1px,
+      transparent calc(100% / 6)
+    );
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 32s linear infinite;
+  }
+
+  .ticker-track:hover,
+  .ticker-track:focus-within {
+    animation-play-state: paused;
+  }
+
+  /* link underline that grows left to right */
+  .link-rule {
+    background-image: linear-gradient(var(--color-primary), var(--color-primary));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.2s ease;
+  }
+
+  .link-rule:hover,
+  .link-rule:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

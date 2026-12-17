@@ -1,0 +1,52 @@
+{
+  "password": "q4jILWv7wGaUulOH2GXjVobU",
+  "privateCollections": [
+    "leads"
+  ],
+  "publicPostCollections": [
+    "leads"
+  ],
+  "resources": {
+    "leads": {
+      "label": "Заявки",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "phone",
+        "status",
+        "createdAt"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Имя",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "label": "Телефон",
+          "required": true
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "label": "Источник заявки"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "from": "leadStatuses",
+          "label": "Статус",
+          "labelKey": "label"
+        },
+        {
+          "name": "createdAt",
+          "type": "text",
+          "label": "Дата заявки"
+        }
+      ]
+    }
+  }
+}
